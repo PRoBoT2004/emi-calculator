@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { calculateEmi } from './emi.js';
-import { formatINR, formatIndianNumber, toLakhCrore } from './format.js';
+import { describeMonths, formatINR, formatIndianNumber, toLakhCrore } from './format.js';
 
 describe('calculateEmi', () => {
   // Cross-checked against standard bank EMI calculators.
@@ -53,5 +53,12 @@ describe('formatting', () => {
     expect(toLakhCrore(12500000)).toBe('1.25 crore');
     expect(toLakhCrore(25000)).toBe('25 thousand');
     expect(toLakhCrore(999)).toBe('');
+  });
+
+  it('describes a tenure in years and months', () => {
+    expect(describeMonths(60)).toBe('5 years');
+    expect(describeMonths(28)).toBe('2 years 4 months');
+    expect(describeMonths(13)).toBe('1 year 1 month');
+    expect(describeMonths(6)).toBe('6 months');
   });
 });

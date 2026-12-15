@@ -1,0 +1,347 @@
+/*
+ * Everything is scoped under .emi so the component can sit inside any page.
+ * Host pages can re-theme it through the --emi-* custom properties.
+ * Layout uses a container query, so it responds to the space it is given,
+ * not to the window size.
+ */
+
+:host {
+  display: block;
+}
+
+.emi {
+  /* Public tokens are read with a fallback, so a host page can set --emi-*
+     on any ancestor (this also crosses the web component's shadow root). */
+  --_accent: var(--emi-accent, #1d4ed8);
+  --_accent-ring: var(--emi-accent-ring, rgb(29 78 216 / 0.16));
+  --_interest: var(--emi-interest, #f59e0b);
+  --_text: var(--emi-text, #0f172a);
+  --_muted: var(--emi-muted, #5b6475);
+  --_border: var(--emi-border, #e2e6ee);
+  --_surface: var(--emi-surface, #ffffff);
+  --_panel: var(--emi-panel, #f5f7fb);
+  --_danger: var(--emi-danger, #c53030);
+  --_danger-ring: var(--emi-danger-ring, rgb(197 48 48 / 0.14));
+  --_radius: var(--emi-radius, 18px);
+
+  container-type: inline-size;
+  max-width: 920px;
+  margin-inline: auto;
+  overflow: hidden;
+  color: var(--_text);
+  font-family: var(--emi-font, inherit);
+  line-height: 1.45;
+  background: var(--_surface);
+  border: 1px solid var(--_border);
+  border-radius: var(--_radius);
+  box-shadow:
+    0 1px 2px rgb(15 23 42 / 0.04),
+    0 12px 32px -8px rgb(15 23 42 / 0.1);
+}
+
+.emi *,
+.emi *::before,
+.emi *::after {
+  box-sizing: border-box;
+}
+
+/* :where() keeps the reset at zero extra specificity. */
+.emi :where(h2, p, dl, dd) {
+  margin: 0;
+}
+
+.emi-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* ---------- Form ---------- */
+
+.emi-form {
+  display: grid;
+  gap: 22px;
+  padding: clamp(20px, 5cqi, 36px);
+}
+
+.emi-head {
+  padding: clamp(20px, 5cqi, 30px) clamp(20px, 5cqi, 36px);
+  border-bottom: 1px solid var(--_border);
+}
+
+.emi-head h2 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.emi-head p {
+  margin-top: 4px;
+  color: var(--_muted);
+  font-size: 14px;
+}
+
+.emi-field {
+  display: grid;
+  gap: 8px;
+}
+
+.emi-label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.emi-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  padding-inline: 16px 8px;
+  background: var(--_surface);
+  border: 1px solid var(--_border);
+  border-radius: 12px;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.emi-input:hover {
+  border-color: #c9cfdb;
+}
+
+.emi-input:focus-within {
+  border-color: var(--_accent);
+  box-shadow: 0 0 0 4px var(--_accent-ring);
+}
+
+.emi-input.is-invalid {
+  border-color: var(--_danger);
+}
+
+.emi-input.is-invalid:focus-within {
+  box-shadow: 0 0 0 4px var(--_danger-ring);
+}
+
+.emi-input input[type='text'] {
+  /* Zero basis so the input's built-in width never pushes the card wider on phones. */
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  background: transparent;
+  border: 0;
+  outline: 0;
+}
+
+.emi-affix {
+  color: var(--_muted);
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.emi-affix:last-child {
+  padding-right: 8px;
+}
+
+.emi-message {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 18px;
+  color: var(--_muted);
+  font-size: 13px;
+}
+
+.emi-error {
+  color: var(--_danger);
+  font-weight: 500;
+}
+
+.emi-error svg {
+  flex: none;
+}
+
+/* Years / Months switch, built on native radios for free keyboard support. */
+.emi-units {
+  display: flex;
+  flex: none;
+  padding: 3px;
+  background: var(--_panel);
+  border: 1px solid var(--_border);
+  border-radius: 9px;
+}
+
+.emi-units label {
+  position: relative;
+}
+
+.emi-units input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.emi-units span {
+  display: block;
+  padding: 5px 11px;
+  color: var(--_muted);
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+.emi-units input:checked + span {
+  color: var(--_text);
+  background: var(--_surface);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.14);
+}
+
+.emi-units input:focus-visible + span {
+  outline: 2px solid var(--_accent);
+  outline-offset: 1px;
+}
+
+/* ---------- Results ---------- */
+
+.emi-results {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: clamp(20px, 5cqi, 36px);
+  background: var(--_panel);
+  border-top: 1px solid var(--_border);
+}
+
+.emi-results-label {
+  color: var(--_muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.emi-emi {
+  margin-top: 6px;
+  font-size: clamp(34px, 7cqi, 46px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.emi-caption {
+  margin-top: 8px;
+  color: var(--_muted);
+  font-size: 14px;
+}
+
+.is-empty .emi-emi {
+  color: #a3aab8;
+}
+
+.emi-split {
+  display: flex;
+  gap: 3px;
+  height: 10px;
+  overflow: hidden;
+  background: var(--_border);
+  border-radius: 999px;
+}
+
+.emi-split span {
+  transition: width 0.3s ease;
+}
+
+.emi-split-principal {
+  background: var(--_accent);
+}
+
+.emi-split-interest {
+  background: var(--_interest);
+}
+
+.emi-breakdown {
+  display: grid;
+  gap: 12px;
+  font-size: 15px;
+}
+
+.emi-breakdown > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.emi-breakdown dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--_muted);
+}
+
+.emi-breakdown dd {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.emi-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+}
+
+.emi-dot-principal {
+  background: var(--_accent);
+}
+
+.emi-dot-interest {
+  background: var(--_interest);
+}
+
+.emi-total {
+  padding-top: 14px;
+  border-top: 1px dashed #cfd5e0;
+}
+
+.emi-total dt {
+  color: var(--_text);
+  font-weight: 600;
+}
+
+.emi-total dd {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.emi-note {
+  margin-top: auto;
+  color: var(--_muted);
+  font-size: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emi-input,
+  .emi-split span {
+    transition: none;
+  }
+}
+
+/* Side by side once the component itself is wide enough. */
+@container (min-width: 700px) {
+  .emi-layout {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+
+  .emi-results {
+    border-top: 0;
+    border-left: 1px solid var(--_border);
+  }
+}

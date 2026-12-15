@@ -1,0 +1,36 @@
+/* Demo page only. The component's own styles live next to it. */
+
+body {
+  margin: 0;
+  color: #0f172a;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: #eef1f6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  display: grid;
+  gap: 24px;
+  min-height: 100svh;
+  grid-template-columns: minmax(0, 1fr);
+  padding: clamp(16px, 6vw, 72px) 16px 32px;
+  align-content: center;
+}
+
+.page-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+  color: #5b6475;
+  font-size: 14px;
+}
+
+.page-footer a {
+  color: #1d4ed8;
+  text-decoration: none;
+}
+
+.page-footer a:hover {
+  text-decoration: underline;
+}

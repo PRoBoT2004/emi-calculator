@@ -25,6 +25,16 @@ export function toLakhCrore(value) {
   return '';
 }
 
+/** 60 → "5 years", 28 → "2 years 4 months", 1 → "1 month" */
+export function describeMonths(months) {
+  const years = Math.floor(months / 12);
+  const rest = months % 12;
+  const parts = [];
+  if (years) parts.push(`${years} ${years === 1 ? 'year' : 'years'}`);
+  if (rest) parts.push(`${rest} ${rest === 1 ? 'month' : 'months'}`);
+  return parts.join(' ');
+}
+
 function trimTo2(value) {
   return String(Math.round(value * 100) / 100);
 }
