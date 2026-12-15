@@ -2,6 +2,8 @@
 
 A loan EMI calculator built as a React component. The same component also works as a standard `<emi-calculator>` web component on any page.
 
+**Live demo:** https://krishna-emi-calculator.vercel.app · **As a web component:** https://krishna-emi-calculator.vercel.app/embed.html
+
 ![EMI calculator showing ₹10,623.52 a month for ₹5,00,000 at 10% over 5 years](docs/screenshot.png)
 
 ## What it does
