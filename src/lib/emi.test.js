@@ -3,7 +3,7 @@ import { calculateEmi } from './emi.js';
 import { describeMonths, formatINR, formatIndianNumber, toLakhCrore } from './format.js';
 
 describe('calculateEmi', () => {
-  // Cross-checked against standard bank EMI calculators.
+  // Reference cases for the standard reducing-balance formula.
   it.each([
     { principal: 500000, annualRate: 10, months: 60, emi: 10623.52, totalInterest: 137411.34 },
     { principal: 100000, annualRate: 12, months: 12, emi: 8884.88, totalInterest: 6618.55 },
